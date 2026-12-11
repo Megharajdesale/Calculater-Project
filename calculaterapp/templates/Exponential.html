@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exponential</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+        }
+
+        .container {
+            background: #ffffff;
+            width: 360px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* colored header */
+        h2 {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: #fff;
+            padding: 18px;
+            letter-spacing: 1px;
+        }
+
+        form { padding: 25px 30px 30px; text-align: left; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 2px solid #d3dcf0;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #f6f8fd;
+            color: #333;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus { border-color: #2a5298; background: #fff; box-shadow: 0 0 6px rgba(42,82,152,0.5); }
+
+        /* answer box in orange */
+        input[name="answer"] {
+            border-color: #ffcc80;
+            background: #fff3e0;
+            color: #e65100;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(24,90,157,0.4); }
+        button:active { transform: translateY(0); }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Exponential</h2>
+        <form>
+            Number 1 (Base) : <input type="number" name="num1" placeholder="Enter base number" value="{{num1}}" required> <br><br>
+            Number 2 (Power) : <input type="number" name="num2" placeholder="Enter power number" value="{{num2}}" required><br><br>
+            Answer : <input type="text" name="answer" value="{{answer}}"><br><br>
+            <button type="submit" formaction="{% url 'Exponential' %}">Power</button>
+        </form>
+        <p id="result"></p>
+    </div>
+
+</body>
+
+</html>

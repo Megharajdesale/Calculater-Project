@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modulo</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f12711, #f5af19);
+        }
+
+        .container {
+            background: #ffffff;
+            width: 360px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* colored header */
+        h2 {
+            background: linear-gradient(135deg, #7f00ff, #e100ff);
+            color: #fff;
+            padding: 18px;
+            letter-spacing: 1px;
+        }
+
+        form { padding: 25px 30px 30px; text-align: left; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 2px solid #ecd9f5;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #fbf6fe;
+            color: #333;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus { border-color: #7f00ff; background: #fff; box-shadow: 0 0 6px rgba(127,0,255,0.5); }
+
+        /* answer box in green */
+        input[name="answer"] {
+            border-color: #a5d6a7;
+            background: #e8f5e9;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(17,153,142,0.4); }
+        button:active { transform: translateY(0); }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Modulo</h2>
+        <form>
+            Number 1 : <input type="number" name="num1" placeholder="Enter first number" value="{{num1}}" required> <br><br>
+            Number 2 : <input type="number" name="num2" placeholder="Enter second number" value="{{num2}}" required><br><br>
+            Answer : <input type="text" name="answer" value="{{answer}}"><br><br>
+            <button type="submit" formaction="{% url 'Modulo' %}">Modulo</button>
+        </form>
+        <p id="result"></p>
+    </div>
+
+</body>
+
+</html>
